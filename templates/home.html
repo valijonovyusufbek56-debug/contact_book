@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row text-center mb-5 py-5 bg-white rounded shadow-sm">
+    <div class="col-md-12">
+        <h1 class="display-4 fw-bold text-primary">Xush kelibsiz!</h1>
+        <p class="lead text-muted">Sizning shaxsiy kontaktlar boshqaruv tizimingiz.</p>
+        <div class="alert alert-info d-inline-block px-4 py-2 mt-3" role="alert">
+            Jami kontaktlar: <strong class="h4">{{ total_contacts }}</strong> ta
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'contact_list' %}" class="btn btn-success btn-lg px-5 shadow">
+                🚀 Kontaktlarni ko'rish
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h3 class="fw-bold text-dark border-bottom pb-2">📂 Kategoriyalar bo'yicha:</h3>
+    </div>
+    
+    {% for cat in categories %}
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center">
+                <div class="display-6 mb-2">📁</div>
+                <h5 class="card-title fw-bold">{{ cat.name }}</h5>
+                <p class="card-text text-muted mb-0">{{ cat.contact_count }} ta kontakt</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-md-12 text-center py-4">
+        <p class="text-muted">Hozircha kategoriyalar yo'q. Admin paneldan qo'shing.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <div class="d-flex align-items-center bg-white p-3 rounded shadow-sm border">
+            <a href="{% url 'contact_list' %}" class="btn btn-primary btn-sm px-4 fw-bold shadow-sm d-flex align-items-center">
+                <i class="bi bi-people-fill me-2"></i> Barcha kontaktlar
+            </a>
+            
+            <span class="mx-3 text-muted">/</span>
+            
+            <button class="btn btn-warning btn-sm fw-bold px-4 border-warning disabled shadow-sm" style="color: #664d03 !important;">
+                👤 {{ contact.full_name }}
+            </button>
+        </div>
+    </nav>
+
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-5 bg-light d-flex align-items-center justify-content-center border-end" style="min-height: 380px;">
+                {% if contact.image %}
+                    <img src="{{ contact.image.url }}" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="{{ contact.full_name }}">
+                {% else %}
+                    <div class="text-center py-5">
+                        <div class="display-1 text-secondary opacity-25">👤</div>
+                        <p class="text-muted mt-2 small">Rasm yuklanmagan</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-7 bg-white">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 class="fw-bold text-dark mb-0 display-6">{{ contact.full_name }}</h1>
+                        <span class="badge bg-success text-white px-3 py-2 rounded-pill fw-normal h6">
+                            ID: #{{ contact.id }}
+                        </span>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <label class="text-muted small d-block mb-1 text-uppercase fw-bold">📞 Telefon raqami</label>
+                            <a href="tel:{{ contact.phone }}" class="h5 text-primary text-decoration-none fw-bold">{{ contact.phone }}</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="text-muted small d-block mb-1 text-uppercase fw-bold">📧 Email manzili</label>
+                            <p class="h5 mb-0">{{ contact.email|default:"Kiritilmagan" }}</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="text-muted small d-block mb-1 text-uppercase fw-bold">📂 Kategoriya</label>
+                            <p class="badge bg-secondary h6 px-3 py-2 mb-0">{{ contact.category.name|upper }}</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="text-muted small d-block mb-1 text-uppercase fw-bold">📍 Manzil</label>
+                            <p class="mb-0 text-dark">{{ contact.address|default:"Manzil kiritilmagan" }}</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="text-muted small d-block mb-1 text-uppercase fw-bold">📝 Qisqacha izoh</label>
+                            <div class="p-3 bg-light rounded border text-muted" style="min-height: 100px; overflow-y: auto;">
+                                {{ contact.notes|linebreaks|default:"Hech qanday izoh qo'shilmagan." }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-top d-flex gap-2 justify-content-end">
+                        <a href="{% url 'edit_contact' contact.id %}" class="btn btn-warning px-4 fw-bold shadow-sm">
+                            🖋 Tahrirlash
+                        </a>
+                        <a href="{% url 'delete_contact' contact.id %}" class="btn btn-danger px-4 fw-bold shadow-sm">
+                            🗑 O'chirish
+                        </a>
+                        <a href="{% url 'contact_list' %}" class="btn btn-outline-secondary px-4 shadow-sm">
+                            Orqaga
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
